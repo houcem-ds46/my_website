@@ -11,7 +11,7 @@ const serif = Source_Serif_4({
 
 export const metadata: Metadata = {
   title: {
-    default: "Houcem Eddine Chaabane",
+    default: "Houcem — Blog et portfolio",
     template: "%s · Houcem Eddine Chaabane",
   },
   description: "Site personnel et blog de Houcem Eddine Chaabane.",

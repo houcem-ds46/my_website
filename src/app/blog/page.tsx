@@ -4,7 +4,7 @@ import { formatDate, getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Réflexions sur l’intelligence artificielle et ses usages.",
+  description: "My personal reflections and thoughts.",
 };
 
 export default function BlogIndex() {
@@ -20,7 +20,7 @@ export default function BlogIndex() {
       </Link>
       <h1 className="mt-10">Blog</h1>
       <p className="mt-4 font-serif text-xl text-muted-foreground">
-        Réflexions sur l’intelligence artificielle et ses usages.
+        My personal reflections and thoughts.
       </p>
 
       <ul className="ml-0 mt-12 list-none divide-y border-y">

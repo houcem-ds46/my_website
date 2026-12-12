@@ -88,9 +88,9 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       )}
 
       {sections.length > 1 && (
-        <nav aria-label="Sommaire" className="mt-10 rounded-md bg-muted/60 px-6 py-5">
+        <nav aria-label="Contents" className="mt-10 rounded-md bg-muted/60 px-6 py-5">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Au sommaire
+            Contents
           </p>
           <ol className="mt-3 space-y-2">
             {sections.map((h) => (

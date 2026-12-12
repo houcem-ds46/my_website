@@ -1,6 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { parseHeading } from "@/lib/blog";
 import { withBasePath } from "@/lib/utils";
+import { Embed } from "./embed";
 import { YouTube } from "./youtube";
 
 function textOf(node: ReactNode): string {
@@ -51,36 +52,6 @@ function Figure({ src, alt, caption }: { src: string; alt: string; caption?: str
   return (
     <figure className="my-10">
       <img src={withBasePath(src)} alt={alt} className="w-full rounded-md" loading="lazy" />
-      {caption && (
-        <figcaption className="mt-3 text-center font-sans text-sm text-muted-foreground">
-          {caption}
-        </figcaption>
-      )}
-    </figure>
-  );
-}
-
-/** Usage in MDX: <Embed src="https://…" title="…" height={1400} caption="…" /> */
-function Embed({
-  src,
-  title,
-  height = 600,
-  caption,
-}: {
-  src: string;
-  title: string;
-  height?: number;
-  caption?: string;
-}) {
-  return (
-    <figure className="my-10">
-      <iframe
-        src={src}
-        title={title}
-        height={height}
-        loading="lazy"
-        className="w-full rounded-md border"
-      />
       {caption && (
         <figcaption className="mt-3 text-center font-sans text-sm text-muted-foreground">
           {caption}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunisian rappers on YouTube</title>
+<!-- Desktop layout of the Toulouse Dataviz notebook @tdvz/rappers-in-tunisia-attempt-pc,
+     rendered with the Observable runtime. Embedded in /blog/rap-tunisien through an iframe. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inspector@5/dist/inspector.css">
+<style>
+  html, body { margin: 0; background: #fff; font-family: system-ui, sans-serif; }
+  .wrap { padding: 8px 12px; }
+  .row { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 900px) { .row { grid-template-columns: 1fr 2fr; } }
+  .row > div { min-width: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="html1"></div>
+  <div class="row">
+    <div id="html2"></div>
+    <div id="chart"></div>
+  </div>
+</div>
+<script type="module">
+  import {Runtime, Inspector} from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/dist/runtime.js";
+  import define from "https://api.observablehq.com/@tdvz/rappers-in-tunisia-attempt-pc.js?v=4";
+  new Runtime().module(define, (name) => {
+    if (name === "html1" || name === "html2" || name === "chart") {
+      return new Inspector(document.getElementById(name));
+    }
+  });
+  // Tell the embedding page our height so its iframe never shows a scrollbar
+  const report = () =>
+    parent.postMessage({ type: "embed-height", height: document.documentElement.scrollHeight }, "*");
+  new ResizeObserver(report).observe(document.body);
+</script>
+</body>
+</html>

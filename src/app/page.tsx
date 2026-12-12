@@ -15,10 +15,10 @@ export default function Home() {
             Blog
           </span>
           <span className="mt-2 block text-lg font-semibold text-foreground">
-            L’IA est partout dans nos vies : les 4 dangers que je ne peux plus ignorer
+            My articles: reflections, thoughts and data stories
           </span>
           <span className="mt-1 block text-sm font-normal text-muted-foreground">
-            Lire l’article →
+            Read the blog →
           </span>
         </Link>
         <h1>Dataviz project Boilerplate</h1>

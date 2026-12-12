@@ -58,7 +58,8 @@ export const projectCategories: ProjectCategory[] = [
       },
       {
         name: "Pacific Dataviz Challenge",
-        description: "My entry for the Pacific dataviz challenge.",
+        description:
+          "Our entry for the 2026 Pacific Dataviz Challenge, made together with Alain Ottenheimer.",
         link: {
           href: "https://alainottenheimer.github.io/Projects/pacific_challenge/index",
           label: "The challenge",

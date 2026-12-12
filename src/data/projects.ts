@@ -31,6 +31,7 @@ export const projectCategories: ProjectCategory[] = [
         name: "ExtractTech",
         description:
           "Proof of concept for optimizing the cutting of metal profile bars.",
+        inProgress: true,
       },
     ],
   },
@@ -62,7 +63,6 @@ export const projectCategories: ProjectCategory[] = [
           href: "https://alainottenheimer.github.io/Projects/pacific_challenge/index",
           label: "The challenge",
         },
-        inProgress: true,
       },
     ],
   },

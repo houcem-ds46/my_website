@@ -51,7 +51,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           </p>
         )}
         <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-y py-4 text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">Houcem Eddine Chaabane</span>
+          <span className="font-medium text-foreground">Houcem CHAABANE</span>
           <span aria-hidden>·</span>
           <time dateTime={meta.date}>{formatDate(meta.date)}</time>
           <span aria-hidden>·</span>
@@ -108,10 +108,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       </article>
 
       <footer className="mt-20 border-t pt-8">
-        <div className="text-sm text-muted-foreground">Écrit par</div>
-        <div className="mt-1 text-lg font-semibold">Houcem Eddine Chaabane</div>
-        <div className="mt-1 text-muted-foreground">Praticien de l’IA</div>
-        <div className="mt-6 flex gap-6 text-sm">
+        <div className="flex gap-6 text-sm">
           <Link href="/blog" className="font-normal">
             ← Tous les articles
           </Link>

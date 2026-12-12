@@ -24,7 +24,7 @@ const sections = [
 export default function Home() {
   return (
     <main className="mx-auto max-w-[680px] px-5 pb-24 pt-10 sm:pt-16">
-      <h1>Houcem Eddine Chaabane</h1>
+      <h1>Houcem CHAABANE</h1>
       <p className="mt-4 font-serif text-xl text-muted-foreground">
         Data, optimization and stories worth telling.
       </p>

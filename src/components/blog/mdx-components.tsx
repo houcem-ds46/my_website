@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { parseHeading } from "@/lib/blog";
-import { withBasePath } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
 import { Embed } from "./embed";
 import { YouTube } from "./youtube";
 
@@ -47,10 +47,28 @@ function A({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
   );
 }
 
-/** Usage in MDX: <Figure src="/blog/slug/image.jpg" alt="..." caption="..." /> */
-function Figure({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+/**
+ * Usage in MDX: <Figure src="/blog/slug/image.jpg" alt="..." caption="..." />
+ * `wide` lets it overflow the text column, up to 1100px.
+ */
+function Figure({
+  src,
+  alt,
+  caption,
+  wide = false,
+}: {
+  src: string;
+  alt: string;
+  caption?: string;
+  wide?: boolean;
+}) {
   return (
-    <figure className="my-10">
+    <figure
+      className={cn(
+        "my-10",
+        wide && "relative left-1/2 w-[min(1100px,calc(100vw-2rem))] -translate-x-1/2",
+      )}
+    >
       <img src={withBasePath(src)} alt={alt} className="w-full rounded-md" loading="lazy" />
       {caption && (
         <figcaption className="mt-3 text-center font-sans text-sm text-muted-foreground">
@@ -75,4 +93,13 @@ function Callout({ title, children }: { title?: string; children: ReactNode }) {
   );
 }
 
-export const mdxComponents = { h2: H2, p: P, a: A, Figure, Embed, Callout, YouTube };
+function Pre(props: ComponentPropsWithoutRef<"pre">) {
+  return (
+    <pre
+      className="my-8 overflow-x-auto rounded-md bg-muted/60 px-5 py-4 font-mono text-sm leading-6 [&_code]:bg-transparent [&_code]:p-0"
+      {...props}
+    />
+  );
+}
+
+export const mdxComponents = { h2: H2, p: P, a: A, pre: Pre, Figure, Embed, Callout, YouTube };

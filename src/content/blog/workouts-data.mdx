@@ -1,0 +1,126 @@
+---
+title: "From Dumbbells to Data: What I Learned from Tracking My Workouts"
+description: "A year and a half of gym sessions logged by hand, turned into a dataset with an LLM and Pandas: calendar heatmaps, the Sunday effect and a few nerdy conclusions."
+date: 2025-01-26
+cover: "/blog/workouts-data/cover.jpg"
+coverAlt: "Poster: a raised hand in a worn fingerless gym glove, against a dark red background with the word MUSCU in large outlined letters"
+---
+
+## Part 1 : The Beginning of a Fitness Nerd’s Journey
+
+About a year and a half ago, I started working out. Like most people, I tracked my progress. Unlike most people, I took tracking to a whole new level. Instead of scribbling random notes or relying on apps, I recorded every training session—*manually*. Why? Because apparently, I love spreadsheets more than I love sweating.
+
+Here’s what a typical training entry looked like in my trusty Android note app:
+
+```
+29/09/2023
+- Rowing 10min
+- Assisted Lat pull down : 49kgx4
+- Assisted dips: 49kg*4
+- Shoulder press: 15kg × 1, then 10kg × 3
+- Leg press: 40kg × 1, then 50kg × 3
+- Prone leg curl: 20kg × 2, then 15kg × 2
+- Push-ups
+- Planks
+Sensation: 4/5
+```
+
+Yes, I even rated how *good* the session felt because why not add a personal flair? A score of 5 means that I felt fresh and great after the session, a score of 1 means that the session really sucked.
+
+Fast forward to today (25/01/2025): I’ve consolidated this treasure trove of data into a single file to analyze my progress. The question was no longer *Am I working out enough?* but rather *What secrets does this data hold?*
+
+## Part 2 : How I Became a Gym Data Analyst
+
+To turn my random notes into a usable dataset, I gave an AI (a large language model named [ChatMistral](https://chat.mistral.ai/chat)) this specific prompt:
+
+*"Turn my messy logs into a neat CSV file with these columns: Date, Exercise, Details, and Sensation. Split supersets into separate rows. Replace commas in numbers with periods."*
+
+It worked. I got a shiny, organized CSV file that looked like this:
+
+<div className="my-10 overflow-x-auto font-sans text-sm">
+  <table className="w-full border-collapse text-left">
+    <thead>
+      <tr className="border-b-2 border-foreground/20">
+        <th className="py-2 text-left pr-4 font-semibold">Date</th>
+        <th className="py-2 text-left pr-4 font-semibold">Exercise</th>
+        <th className="py-2 text-left pr-4 font-semibold">Details</th>
+        <th className="py-2 text-left font-semibold">Sensation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr className="border-b border-border"><td className="py-2 pr-4 tabular-nums">08/11/2024</td><td className="py-2 pr-4">Rowing</td><td className="py-2 pr-4">5min, 1200m</td><td className="py-2 tabular-nums">5/5</td></tr>
+      <tr className="border-b border-border"><td className="py-2 pr-4 tabular-nums">08/11/2024</td><td className="py-2 pr-4">Bicep Curl</td><td className="py-2 pr-4">8kg × 3 reps</td><td className="py-2 tabular-nums">5/5</td></tr>
+      <tr className="border-b border-border"><td className="py-2 pr-4 tabular-nums">08/11/2024</td><td className="py-2 pr-4">Low Row</td><td className="py-2 pr-4">55kg × 2 reps</td><td className="py-2 tabular-nums">5/5</td></tr>
+      <tr className="border-b border-border"><td className="py-2 pr-4 tabular-nums">08/11/2024</td><td className="py-2 pr-4">Leg Extension</td><td className="py-2 pr-4">35kg × 4 reps</td><td className="py-2 tabular-nums">5/5</td></tr>
+    </tbody>
+  </table>
+</div>
+
+With the data cleaned up, I added a basic Python script in Pandas to:
+
+- Extract day of the week and month from date column.
+- Extract the sensation score as a number between 0 and 5.
+
+I could now start analyzing!
+
+Spoiler alert: nerdy graphs were involved.
+
+## Part 3 : Plotting My Gym Life — a.k.a. Calendar Heatmaps Are Awesome
+
+First, I wanted to see an overview of my training habits. Think of it as a fitness version of GitHub's contribution calendar—only instead of coding streaks, it’s gym streaks.
+
+After some research, I found the [*plotly-calplot library*](https://github.com/brunorosilva/plotly-calplot). This magical tool defined as “The easiest and best looking Calendar Heatmap you'll find” created an interactive calendar that looked like this:
+
+<Figure
+  src="/blog/workouts-data/calendar-heatmap.png"
+  wide
+  alt="Calendar heatmap of training days from September 2023 to January 2025, one row per weekday; the Wednesday, Friday and Sunday rows are densely filled, and August 2024 is empty"
+  caption="This beautifully colored calendar shows my training days as squares, with darker colors for high “sensation” days and lighter colors for the sessions that were less “sensational”."
+/>
+
+Key insights from this calendar:
+
+- **Wednesdays, Fridays, and Sundays were my go-to workout days.**
+    - On Wednesdays and Fridays, I worked from home, which made it easier to organize my schedule and fit in an early workout.
+    - Sundays, being the end of the weekend, allowed me more time for longer training sessions compared to the quicker workouts on Wednesdays and Fridays.
+- Sundays had the darkest squares, meaning they were my *feel-good* days.
+- January, February, June, and July 2024 were my most consistent months—I almost didn’t miss a single workout during these periods.
+- My holidays (like August 2024) are very obvious on this chart because… well, there were no squares at all. No gym sessions, just relaxation.
+
+## Part 4 : Sundays — The Secret Sauce to My Fitness Happiness
+
+To dig deeper into the Sunday magic, I analyzed which day of the week gave me the best sensations.
+
+As it turns out:
+
+<Figure
+  src="/blog/workouts-data/sensation-by-day.png"
+  alt="Chart of the gap to the average rated sensation (3.67/5) per day of the week: Wednesday 3.43/5, Friday at the average, Sunday 4.03/5"
+/>
+
+- Sunday sessions felt *better*. Why? Two reasons:
+    1. **No time pressure.** Sundays gave me the freedom to train for over an hour without constantly checking the clock. Plus, I sometimes trained with my best friend, who has been hitting the gym for the past 10 years, or my girlfriend, making the sessions even more enjoyable and motivating.
+    2. **Longer, more intense workouts.** More time meant more rest between sets and heavier lifts.
+
+Interestingly, Wednesdays came in last. These were my “drag-myself-out-of-bed-and-just-do-it” days. Despite the struggle, I somehow always felt good afterward—possibly the endorphins doing their thing.
+
+## Part 5 : Nerdy Conclusions and What’s Next
+
+Here’s the TL;DR of my fitness analysis:
+
+- **Consistency beats everything.** Sticking to a three-day routine worked wonders for me.
+- **Listen to your body.** Sundays proved that training without stress made a difference in both performance and mood.
+- **Data makes everything better.** Tracking sessions gave me insights I’d never notice otherwise.
+
+Next, I plan to dive into more columns—like specific exercises and weights—to find trends in my performance over time. Because if there’s anything better than working out, it’s overanalyzing your workouts.
+
+## Part 6 : Resources for Fellow Fitness Nerds
+
+Here are some resources I found useful for this work:
+
+- [Plotly-Calplot Library](https://pypi.org/project/plotly-calplot/) for creating your own heatmaps.
+- [YouTube Tutorial on Interactive Heatmaps](https://www.youtube.com/watch?v=U4gjFYvQafo).
+
+You can find the GitHub repository with all my code for this project here: [github.com/houcem-ds46/Workouts_data_analysis](https://github.com/houcem-ds46/Workouts_data_analysis)
+
+Go forth and track your way to greatness!

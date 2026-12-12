@@ -56,7 +56,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           <time dateTime={meta.date}>{formatDate(meta.date)}</time>
           <span aria-hidden>·</span>
           <span>{meta.readingTime} min de lecture</span>
-          {meta.originalUrl && (
+          {meta.originalUrl ? (
             <>
               <span aria-hidden>·</span>
               <a
@@ -65,9 +65,16 @@ export default function PostPage({ params }: { params: { slug: string } }) {
                 rel="noopener noreferrer"
                 className="font-normal text-muted-foreground underline-offset-4 hover:text-foreground"
               >
-                Publié initialement sur LinkedIn
+                Publié initialement sur {meta.originalSource ?? "LinkedIn"}
               </a>
             </>
+          ) : (
+            meta.originalSource && (
+              <>
+                <span aria-hidden>·</span>
+                <span>Publié initialement sur {meta.originalSource}</span>
+              </>
+            )
           )}
         </div>
       </header>

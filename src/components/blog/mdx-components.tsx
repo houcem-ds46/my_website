@@ -1,6 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { parseHeading } from "@/lib/blog";
 import { withBasePath } from "@/lib/utils";
+import { YouTube } from "./youtube";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -59,4 +60,48 @@ function Figure({ src, alt, caption }: { src: string; alt: string; caption?: str
   );
 }
 
-export const mdxComponents = { h2: H2, p: P, a: A, Figure };
+/** Usage in MDX: <Embed src="https://…" title="…" height={1400} caption="…" /> */
+function Embed({
+  src,
+  title,
+  height = 600,
+  caption,
+}: {
+  src: string;
+  title: string;
+  height?: number;
+  caption?: string;
+}) {
+  return (
+    <figure className="my-10">
+      <iframe
+        src={src}
+        title={title}
+        height={height}
+        loading="lazy"
+        className="w-full rounded-md border"
+      />
+      {caption && (
+        <figcaption className="mt-3 text-center font-sans text-sm text-muted-foreground">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+/** Boxed side note. Usage in MDX: <Callout title="…">Markdown content</Callout> */
+function Callout({ title, children }: { title?: string; children: ReactNode }) {
+  return (
+    <aside className="my-10 rounded-md bg-muted/60 px-6 py-5 font-sans text-base [&_p]:leading-7">
+      {title && (
+        <p className="!mt-0 mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          {title}
+        </p>
+      )}
+      {children}
+    </aside>
+  );
+}
+
+export const mdxComponents = { h2: H2, p: P, a: A, Figure, Embed, Callout, YouTube };

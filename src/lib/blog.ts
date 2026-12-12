@@ -14,6 +14,11 @@ export type PostMeta = {
   coverAlt?: string;
   /** Where the article was first published (e.g. LinkedIn) */
   originalUrl?: string;
+  /**
+   * Name shown in "Publié initialement sur …" (LinkedIn when only originalUrl
+   * is set). Without originalUrl it is shown as plain text, e.g. for a dead site.
+   */
+  originalSource?: string;
   readingTime: number;
 };
 
@@ -75,6 +80,7 @@ function toMeta(slug: string, data: Record<string, unknown>, content: string): P
     cover: data.cover as string | undefined,
     coverAlt: data.coverAlt as string | undefined,
     originalUrl: data.originalUrl as string | undefined,
+    originalSource: data.originalSource as string | undefined,
     readingTime: readingTime(content),
   };
 }

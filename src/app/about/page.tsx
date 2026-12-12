@@ -57,16 +57,16 @@ export default function About() {
           Toulouse DataViz community and won Hackaviz 2022), personal
           development and productivity, free diving, and Tunisian rap music.
         </p>
+        <p>
+          I write about technology, culture and anything else worth a closer
+          look. You can browse my <Link href="/portfolio">projects</Link>, read{" "}
+          <Link href="/blog">the blog</Link> or find my code on{" "}
+          <a href={githubProfile} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          .
+        </p>
       </div>
-
-      <p className="mt-10 border-t pt-6 text-sm text-muted-foreground">
-        Browse my <Link href="/portfolio">projects</Link>, read{" "}
-        <Link href="/blog">the blog</Link> or find my code on{" "}
-        <a href={githubProfile} target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-        .
-      </p>
     </main>
   );
 }

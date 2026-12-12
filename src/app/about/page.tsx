@@ -6,8 +6,10 @@ import { withBasePath } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "About me",
   description:
-    "AI practitioner building data platforms, machine learning and operations research solutions.",
+    "AI practitioner and team manager building data platforms, machine learning and operations research solutions.",
 };
+
+const email = "chaabane.houcem@outlook.com";
 
 export default function About() {
   return (
@@ -31,7 +33,7 @@ export default function About() {
         <div>
           <h1>About me</h1>
           <p className="mt-3 font-serif text-xl text-muted-foreground">
-            AI practitioner, data science lead and dataviz enthusiast.
+            AI practitioner, team manager and dataviz enthusiast.
           </p>
         </div>
       </div>
@@ -67,6 +69,26 @@ export default function About() {
           .
         </p>
       </div>
+
+      <section
+        id="contact"
+        aria-labelledby="contact-title"
+        className="mt-12 rounded-md border p-5"
+      >
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-800">
+          Contact
+        </span>
+        <h2
+          id="contact-title"
+          className="mt-2 border-none pb-0 text-xl font-semibold"
+        >
+          Let&apos;s talk
+        </h2>
+        <div className="mt-2 leading-7 text-muted-foreground">
+          For a project, a question or just to say hello, write to me at{" "}
+          <a href={`mailto:${email}`}>{email}</a>.
+        </div>
+      </section>
     </main>
   );
 }

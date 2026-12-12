@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { data } from "@/data/data";
 import { Barplot } from "@/dataviz/barplot/Barplot";
@@ -6,6 +7,20 @@ export default function Home() {
   return (
     <main className="container mx-auto px-4 py-6 " style={{ maxWidth: 600 }}>
       <div>
+        <Link
+          href="/blog"
+          className="mb-10 block rounded-md border p-5 no-underline transition-colors hover:bg-muted/60"
+        >
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-800">
+            Blog
+          </span>
+          <span className="mt-2 block text-lg font-semibold text-foreground">
+            L’IA est partout dans nos vies : les 4 dangers que je ne peux plus ignorer
+          </span>
+          <span className="mt-1 block text-sm font-normal text-muted-foreground">
+            Lire l’article →
+          </span>
+        </Link>
         <h1>Dataviz project Boilerplate</h1>
 
         <p>

@@ -57,7 +57,12 @@ export function parseHeading(text: string): Heading {
 }
 
 function readingTime(content: string) {
-  const words = content.split(/\s+/).filter(Boolean).length;
+  // Ignore MDX element lines (<Figure … />) so alt text doesn't inflate the count
+  const prose = content
+    .split(/\r?\n/)
+    .filter((line) => !line.trimStart().startsWith("<"))
+    .join(" ");
+  const words = prose.split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
 }
 

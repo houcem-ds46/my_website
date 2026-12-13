@@ -52,6 +52,16 @@ export const projectCategories: ProjectCategory[] = [
         article: "/blog/workouts-data",
       },
       {
+        name: "Suivi Musculation",
+        description:
+          "A personal web tool that analyzes a hand-written workout log: regularity calendar, sessions per week, load progression and more. It runs 100% in the browser, so no data ever leaves the device.",
+        repo: `${githubProfile}/suivi-musculation`,
+        link: {
+          href: "https://houcem-ds46.github.io/suivi-musculation/",
+          label: "Live tool",
+        },
+      },
+      {
         name: "Public Spend Viz",
         description: "An analysis of public spending in Europe.",
         repo: `${githubProfile}/public-spend-viz`,

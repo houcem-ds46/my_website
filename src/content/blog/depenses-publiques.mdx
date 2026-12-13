@@ -1,0 +1,139 @@
+---
+title: "Où va l'argent des Français ?"
+description: "Sankey des 1 671,8 Md€ de dépenses publiques, thermomètre des priorités depuis 1995, vieillissement en Europe et effort de R&D : quatre dataviz réalisées pour le Hackaviz 2026 de Toulouse Dataviz."
+date: 2026-04-15
+cover: "/blog/depenses-publiques/poster-europe.png"
+coverAlt: "Poster de dataviz comparant le vieillissement, les dépenses de vieillesse et la dette publique de 16 pays européens"
+---
+
+## Le contexte : un concours, des données publiques et une envie de tester
+
+Chaque année, l'association [Toulouse Dataviz](https://toulouse-dataviz.fr/hackaviz/2026-contest/) organise le Hackaviz : un concours de datavisualisation à partir d'un jeu de données inédit. Cette année, le thème portait sur les dépenses publiques en France et en Europe.
+
+En tant que membre de l'association, je participe à la préparation du concours et à la collecte des données. Ma contribution ne pouvait donc pas être évaluée. Mais je n'ai pas résisté à l'envie de jouer le jeu.
+
+Mon objectif était surtout de tester un duo d'outils : **Gemini Pro** pour générer le code, et **Plotly** pour les visualisations. Le résultat m'a impressionné. La boucle entre une idée et sa réalisation était si courte que j'avais tout le temps d'apprécier, d'analyser et de corriger chaque itération.
+
+Toutes les analyses qui suivent sont basées sur les données du concours 2026 de Toulouse Dataviz.
+
+## Dataviz 1 : Où va l'argent public des Français ?
+
+Les dépenses publiques font beaucoup débat en France. Pour donner une vue d'ensemble, j'ai réalisé un grand diagramme de Sankey qui décompose les 1 671,8 milliards d'euros dépensés en 2024.
+
+<Figure
+  src="/blog/depenses-publiques/sankey.jpg"
+  alt="Diagramme de Sankey vertical aux couleurs bleu, blanc, rouge décomposant les 1 671,8 milliards d'euros de dépenses publiques françaises en 2024"
+  caption="Les dépenses publiques françaises en 2024 (source : données du Hackaviz 2026)"
+/>
+
+Deux choix graphiques le rendent un peu inhabituel : il est orienté vers le bas, ce qui est rare pour un Sankey, et ses couleurs dessinent le drapeau tricolore, ce qui attire l'œil immédiatement.
+
+**Ce que j'en retiens :**
+
+- La protection sociale et la santé pèsent près d'un tiers des dépenses. C'est l'enseignement principal de cette vue d'ensemble.
+- J'ai été surpris par la part relativement faible de l'enseignement face aux dépenses liées à la vieillesse.
+- Autre surprise : le poids modeste de la défense, malgré la guerre en Ukraine.
+
+## Dataviz 2 : Les dépenses ont fortement augmenté depuis 1995 — mais les priorités ont-elles changé ?
+
+Pour répondre à cette question, j'ai réalisé deux visualisations qui classent les grandes familles de dépenses de l'État entre 1995 et 2024, comme un « thermomètre des priorités ». Survolez les courbes pour lire les montants.
+
+<Embed
+  src="/dataviz/depenses-2.html"
+  title="Évolution du classement des 10 principaux postes de dépenses de l'État, 1995-2024"
+  height={800}
+  wide
+/>
+
+<Embed
+  src="/dataviz/depenses-3.html"
+  title="Classement des postes de dépenses de l'État avec leurs montants, 1995-2024"
+  height={950}
+  wide
+/>
+
+**Ce que j'en retiens :**
+
+- Depuis 2005, la santé et la protection sociale occupent la première place des dépenses de l'État.
+- Les dépenses de défense remontent depuis 2015.
+- Les dépenses liées au chômage ont bondi en 2020 avec le COVID (chômage partiel), avant de revenir à leur niveau habituel — probablement au détriment des opérations liées à la dette publique.
+
+## Dataviz 3 : L'Europe face au vieillissement — quel impact sur les dépenses publiques ?
+
+Les données m'ont permis de comparer les trajectoires de 16 pays européens à travers trois métriques clés.
+
+### 1. La démographie : le ratio seniors (65 ans et plus) / enfants (moins de 15 ans)
+
+Un ratio supérieur à 1 signifie qu'un pays compte plus de seniors que d'enfants.
+
+<Embed
+  src="/dataviz/depenses-6_2.html"
+  title="Vieillissement en Europe : ratio seniors (65 ans et plus) / enfants (moins de 15 ans)"
+  height={700}
+  wide
+/>
+
+- L'Italie, le Portugal, la Grèce et l'Allemagne ont franchi ce seuil dès le début des années 2000.
+- La France ne l'a atteint qu'en 2015 : elle reste relativement jeune par rapport à ses voisins.
+- L'Irlande fait figure d'exception, avec toujours plus d'enfants que de seniors.
+
+### 2. Les priorités budgétaires : dépenses de vieillesse contre dépenses d'enseignement
+
+Ce ratio compare ce qu'un pays dépense pour ses aînés et ce qu'il investit dans l'avenir de ses jeunes.
+
+<Embed
+  src="/dataviz/depenses-6_1.html"
+  title="L'arbitrage budgétaire : ratio des dépenses vieillesse / enseignement en Europe"
+  height={700}
+  wide
+/>
+
+- Tous les pays ont un ratio supérieur à 1, même les plus jeunes comme l'Irlande ou la Belgique.
+- Sans surprise, la Grèce et l'Italie affichent les ratios les plus élevés. Le Portugal et l'Allemagne semblent chercher à le contenir sous 3.
+- Plus étonnant : malgré sa population relativement jeune, la France a le troisième ratio le plus élevé. Elle dépense beaucoup pour la vieillesse.
+
+### 3. La dette publique (en % du PIB), avec le seuil critique des 100 %
+
+<Embed
+  src="/dataviz/depenses-6_3.html"
+  title="La trajectoire de la dette publique en pourcentage du PIB en Europe"
+  height={700}
+  wide
+/>
+
+- L'Italie, la Grèce et le Portugal cumulent les niveaux d'endettement les plus forts et les ratios seniors/enfants les plus élevés. L'Allemagne fait exception : elle maîtrise sa dette, probablement pour des raisons historiques.
+- Certains pays restent sous le seuil des 100 %, comme l'Irlande, le Luxembourg ou les Pays-Bas.
+- La France a franchi ce seuil entre 2010 et 2015. En 2024, elle occupe une inquiétante troisième place, juste derrière l'Italie et la Grèce.
+
+## Dataviz 4 : L'État investit-il vraiment dans l'intelligence et l'innovation françaises ?
+
+Les dépenses de R&D sont dispersées sur plusieurs postes budgétaires. Je les ai agrégées pour suivre leur évolution sur trente ans.
+
+<Embed
+  src="/dataviz/depenses-7_2.html"
+  title="Évolution des dépenses publiques de R&D en France, en milliards d'euros, 1995-2024"
+  height={600}
+  wide
+/>
+
+<Embed
+  src="/dataviz/depenses-7_1.html"
+  title="Évolution de la part des secteurs dans les dépenses publiques de R&D"
+  height={600}
+  wide
+/>
+
+**Ce que j'en retiens :**
+
+- L'effort de recherche et développement a plus que doublé en trois décennies : de 24,3 Md€ en 1995 à un record de 51,5 Md€ en 2024.
+- Cette progression n'est pas le fruit du hasard. Elle accompagne des réformes structurelles majeures : le Crédit Impôt Recherche, la création des pôles de compétitivité (1999-2005) et les Programmes d'investissements d'avenir (PIA) successifs.
+- L'analyse par secteur montre que l'économie et la recherche fondamentale restent les deux piliers dominants, avec environ 40 % des dépenses chacun sur la période.
+- Une surprise : la part de la R&D consacrée à la défense diminue.
+
+## Conclusion
+
+J'ai pris beaucoup de plaisir à participer à ce concours. Il m'a permis d'expérimenter de nouveaux outils, mais aussi de me forger un avis plus éclairé sur les dépenses publiques — un sujet qui comptera dans la campagne présidentielle de 2027. Avoir ces ordres de grandeur en tête ne peut pas faire de mal.
+
+<Callout title="Le projet derrière les dataviz">
+Dataviz réalisées avec [Plotly](https://plotly.com/), avec l'aide de Gemini Pro, à partir des données du concours 2026 de [Toulouse Dataviz](https://toulouse-dataviz.fr/hackaviz/2026-contest/). L'ensemble du code et des visuels est disponible sur GitHub : [houcem-ds46/public-spend-viz](https://github.com/houcem-ds46/public-spend-viz).
+</Callout>

@@ -2,8 +2,6 @@
 title: "Où va l'argent des Français ?"
 description: "Sankey des 1 671,8 Md€ de dépenses publiques, thermomètre des priorités depuis 1995, vieillissement en Europe et effort de R&D : quatre dataviz réalisées pour le Hackaviz 2026 de Toulouse Dataviz."
 date: 2026-04-15
-cover: "/blog/depenses-publiques/poster-europe.png"
-coverAlt: "Poster de dataviz comparant le vieillissement, les dépenses de vieillesse et la dette publique de 16 pays européens"
 ---
 
 ## Le contexte : un concours, des données publiques et une envie de tester
@@ -36,19 +34,11 @@ Deux choix graphiques le rendent un peu inhabituel : il est orienté vers le bas
 
 ## Dataviz 2 : Les dépenses ont fortement augmenté depuis 1995 — mais les priorités ont-elles changé ?
 
-Pour répondre à cette question, j'ai réalisé deux visualisations qui classent les grandes familles de dépenses de l'État entre 1995 et 2024, comme un « thermomètre des priorités ». Survolez les courbes pour lire les montants.
+Pour répondre à cette question, j'ai classé les grandes familles de dépenses de l'État entre 1995 et 2024, comme un « thermomètre des priorités ».
 
-<Embed
-  src="/dataviz/depenses-2.html"
-  title="Évolution du classement des 10 principaux postes de dépenses de l'État, 1995-2024"
-  height={800}
-  wide
-/>
-
-<Embed
-  src="/dataviz/depenses-3.html"
-  title="Classement des postes de dépenses de l'État avec leurs montants, 1995-2024"
-  height={950}
+<Figure
+  src="/blog/depenses-publiques/top10-priorites.png"
+  alt="Graphique de classement : évolution du top 10 des familles de dépenses de l'État entre 1995 et 2024, avec le montant en milliards d'euros dans chaque pastille"
   wide
 />
 
@@ -109,10 +99,9 @@ Ce ratio compare ce qu'un pays dépense pour ses aînés et ce qu'il investit da
 
 Les dépenses de R&D sont dispersées sur plusieurs postes budgétaires. Je les ai agrégées pour suivre leur évolution sur trente ans.
 
-<Embed
-  src="/dataviz/depenses-7_2.html"
-  title="Évolution des dépenses publiques de R&D en France, en milliards d'euros, 1995-2024"
-  height={600}
+<Figure
+  src="/blog/depenses-publiques/rd-evolution.png"
+  alt="Courbe de l'investissement public en R&D de 1995 à 2024, de 24,3 à 51,5 milliards d'euros, annotée avec le Crédit Impôt Recherche, les pôles de compétitivité et les Programmes d'investissements d'avenir"
   wide
 />
 

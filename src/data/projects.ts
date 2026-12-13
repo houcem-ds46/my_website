@@ -55,6 +55,7 @@ export const projectCategories: ProjectCategory[] = [
         name: "Public Spend Viz",
         description: "An analysis of public spending in Europe.",
         repo: `${githubProfile}/public-spend-viz`,
+        article: "/blog/depenses-publiques",
       },
       {
         name: "Pacific Dataviz Challenge",
